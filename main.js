@@ -1,4 +1,4 @@
-import { messages, resolveLanguage } from "./content.js?v=04007ef43148f632";
+import { messages, resolveLanguage } from "./content.js?v=eef7ff34cb2e1711";
 
 const preferenceKey = "cox.site.language";
 const themeKey = "cox.site.theme";
