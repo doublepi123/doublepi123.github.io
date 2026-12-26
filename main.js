@@ -1,4 +1,4 @@
-import { messages, resolveLanguage } from "./content.js?v=11064e89e7cd0f74";
+import { messages, resolveLanguage } from "./content.js?v=848247ab08c41ff8";
 import { detectPlatform, downloadUrls, releaseVersions } from "./downloads.js?v=01d3ab26baf84caa";
 
 const preferenceKey = "cox.site.language";
