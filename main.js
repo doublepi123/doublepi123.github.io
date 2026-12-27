@@ -1,5 +1,5 @@
-import { messages, resolveLanguage } from "./content.js?v=848247ab08c41ff8";
-import { detectPlatform, downloadUrls, releaseVersions } from "./downloads.js?v=01d3ab26baf84caa";
+import { messages, resolveLanguage } from "./content.js?v=135ab90644231b2c";
+import { detectPlatform, downloadUrls, releaseVersions } from "./downloads.js?v=660345ca497bdb4b";
 
 const preferenceKey = "cox.site.language";
 const themeKey = "cox.site.theme";
@@ -670,6 +670,8 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
     } catch {
+      clearTimeout(copiedTimeouts.get(button));
+      button.classList.remove("is-copied");
       showToast(messages[language]["copy.failure"]);
       return;
     }
