@@ -38,7 +38,7 @@
         if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
-    <script type="module" src="main.js?v=9ece2b9c0528a8c7"></script>
+    <script type="module" src="main.js?v=ce77210a44e9195a"></script>
   </head>
   <body id="top">
     <svg class="sprite" aria-hidden="true" focusable="false">
@@ -339,6 +339,9 @@
                 data-hero-intel
                 hidden
                 ><span data-i18n="hero.intelAlt">改下 Intel 芯片版 (.dmg)</span></a
+              >
+              <a href="https://testflight.apple.com/join/156xQHNc" data-hero-testflight hidden
+                ><span data-i18n="mobile.testFlight">TestFlight 公测</span></a
               >
               <a href="#desktop" data-hero-all
                 ><span data-i18n="hero.allPlatforms">全部平台与校验值</span></a
@@ -1312,6 +1315,12 @@
                 ></a>
               </div>
               <div class="download-links">
+                <a href="https://apps.apple.com/us/app/cox-app/id6835687213" data-mobile-appstore data-i18n="mobile.appStore"
+                  >App Store（美区正式版）</a
+                >
+                <a href="https://testflight.apple.com/join/156xQHNc" data-mobile-testflight data-i18n="mobile.testFlight"
+                  >TestFlight 公测</a
+                >
                 <a
                   href="https://github.com/doublepi123/cox/releases/download/cox-mobile-latest/Cox-Mobile-android.apk"
                   data-mobile-apk
@@ -1320,7 +1329,8 @@
                 <a
                   href="https://github.com/doublepi123/cox/releases/download/cox-mobile-latest/Cox-Mobile-ios.ipa"
                   data-mobile-ios
-                  >iOS IPA</a
+                  data-i18n="mobile.iosIpa"
+                  >iOS IPA（开发者）</a
                 >
                 <a
                   href="https://github.com/doublepi123/cox/releases/download/cox-mobile-latest/MOBILE-SHA256SUMS.txt"
@@ -1333,7 +1343,7 @@
                 >
               </div>
               <p class="mobile-platforms" data-i18n="mobile.platforms">
-                iOS 17+（IPA）· Android 8+（APK）
+                iOS / iPadOS 17+ · Android 8+（APK）
               </p>
               <div class="mobile-highlights">
                 <article class="feature-row">

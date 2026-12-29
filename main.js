@@ -1,5 +1,5 @@
-import { messages, resolveLanguage } from "./content.js?v=135ab90644231b2c";
-import { detectPlatform, downloadUrls, releaseVersions } from "./downloads.js?v=660345ca497bdb4b";
+import { messages, resolveLanguage } from "./content.js?v=3b4866c9589d4be8";
+import { detectPlatform, downloadUrls, releaseVersions } from "./downloads.js?v=b4f8852d139b33b3";
 
 const preferenceKey = "cox.site.language";
 const themeKey = "cox.site.theme";
@@ -290,6 +290,7 @@ function applyDownloads() {
   const heroSecondary = document.querySelector("[data-hero-secondary]");
   const heroSecondaryText = heroSecondary?.querySelector("[data-i18n]");
   const heroIntel = document.querySelector("[data-hero-intel]");
+  const heroTestFlight = document.querySelector("[data-hero-testflight]");
 
   if (heroPrimary && heroPrimaryText) {
     let heroHref = "#desktop";
@@ -315,9 +316,9 @@ function applyDownloads() {
       heroKey = "hero.cta.android";
       iconHref = "#i-arrow-down";
     } else if (platformInfo.os === "ios") {
-      heroHref = downloadUrls.mobile.ios;
+      heroHref = downloadUrls.mobile.appStore;
       heroKey = "hero.cta.ios";
-      iconHref = "#i-arrow-down";
+      iconHref = "#i-arrow-up-right";
     }
 
     heroPrimary.href = heroHref;
@@ -329,6 +330,11 @@ function applyDownloads() {
       heroIntel.hidden = !showIntelAlt;
       heroIntel.href = downloadUrls.desktop.bundled["mac-x64"];
     }
+  }
+
+  if (heroTestFlight) {
+    heroTestFlight.hidden = platformInfo.os !== "ios";
+    heroTestFlight.href = downloadUrls.mobile.testFlight;
   }
 
   if (heroSecondary && heroSecondaryText) {
@@ -380,16 +386,24 @@ function applyDownloads() {
       if (base) mobileText.textContent = base;
       if (mobileIcon) mobileIcon.setAttribute("href", "#i-arrow-down");
     } else if (platformInfo.os === "ios") {
-      mobilePrimary.href = downloadUrls.mobile.ios;
+      mobilePrimary.href = downloadUrls.mobile.appStore;
       const base = text("mobile.download.ios");
       if (base) mobileText.textContent = base;
-      if (mobileIcon) mobileIcon.setAttribute("href", "#i-arrow-down");
+      if (mobileIcon) mobileIcon.setAttribute("href", "#i-arrow-up-right");
     } else {
       mobilePrimary.href = downloadUrls.mobile.releasePage;
       const base = text("mobile.download");
       if (base) mobileText.textContent = base;
       if (mobileIcon) mobileIcon.setAttribute("href", "#i-arrow-up-right");
     }
+  }
+
+  for (const [selector, url] of [
+    ["[data-mobile-appstore]", downloadUrls.mobile.appStore],
+    ["[data-mobile-testflight]", downloadUrls.mobile.testFlight],
+    ["[data-mobile-ios]", downloadUrls.mobile.iosIpa],
+  ]) {
+    for (const link of document.querySelectorAll(selector)) link.href = url;
   }
 
   const closingPrimary = document.querySelector("[data-closing-primary]");
@@ -426,8 +440,11 @@ function applyDownloads() {
       platformInfo.os === "android"
         ? downloadUrls.mobile.android
         : platformInfo.os === "ios"
-          ? downloadUrls.mobile.ios
+          ? downloadUrls.mobile.appStore
           : "#mobile";
+    const label = text(platformInfo.os === "ios" ? "mobile.download.ios" : "closing.mobileCta");
+    const closingMobileText = closingMobile.querySelector("[data-i18n]");
+    if (label && closingMobileText) closingMobileText.textContent = label;
   }
 }
 
