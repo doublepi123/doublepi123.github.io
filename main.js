@@ -1,5 +1,5 @@
-import { messages, resolveLanguage } from "./content.js?v=3b4866c9589d4be8";
-import { detectPlatform, downloadUrls, releaseVersions } from "./downloads.js?v=b4f8852d139b33b3";
+import { messages, resolveLanguage } from "./content.js?v=68c8b39e14b8942c";
+import { detectPlatform, downloadUrls, releaseVersions } from "./downloads.js?v=4b2da7dd61f37abc";
 
 const preferenceKey = "cox.site.language";
 const themeKey = "cox.site.theme";

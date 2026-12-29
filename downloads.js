@@ -32,7 +32,7 @@ export const downloadUrls = {
   mobile: {
     android:
       "https://github.com/doublepi123/cox/releases/download/cox-mobile-latest/Cox-Mobile-android.apk",
-    appStore: "https://apps.apple.com/us/app/cox-app/id6835687213",
+    appStore: "https://apps.apple.com/app/cox-app/id6835687213",
     testFlight: "https://testflight.apple.com/join/156xQHNc",
     iosIpa: "https://github.com/doublepi123/cox/releases/download/cox-mobile-latest/Cox-Mobile-ios.ipa",
     checksums:
